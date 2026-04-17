@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Субкультуры современного Казахстана</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --text-main: #e0e0e0;
+            --text-muted: #999999;
+            --accent-cyan: #00D8FF;
+            --accent-pink: #FF0066;
+            --accent-yellow: #FFD700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        span.cyan { color: var(--accent-cyan); }
+        span.pink { color: var(--accent-pink); }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1555580399-5ee1f8b66e13?auto=format&fit=crop&w=1920&q=80') center/cover;
+            padding: 0 5%;
+            margin-top: 0;
+            max-width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: var(--text-muted);
+            max-width: 800px;
+        }
+
+        /* Cards Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 40px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .card.icon-card text-align: center;
+        
+        .card .icon {
+            font-size: 40px;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 25px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .comparison-table th {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: var(--accent-cyan);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table td:first-child {
+            font-weight: 600;
+            color: #fff;
+            width: 20%;
+        }
+
+        /* Split Section (Text + Image) */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .split-section ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .split-section li {
+            margin-bottom: 20px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 18px;
+        }
+
+        .split-section li::before {
+            content: '■';
+            color: var(--accent-pink);
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 14px;
+        }
+
+        .image-wrapper {
+            border-radius: 12px;
+            overflow: hidden;
+            height: 500px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Stats Bar Chart */
+        .stats-container {
+            background-color: var(--bg-card);
+            padding: 50px;
+            border-radius: 12px;
+        }
+
+        .stat-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 20px;
+        }
+
+        .stat-label {
+            width: 250px;
+            text-align: right;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .stat-bar-bg {
+            flex-grow: 1;
+            background-color: #000;
+            height: 40px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            font-weight: 800;
+            color: #000;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            text-align: center;
+            padding: 100px 5%;
+            background: linear-gradient(90deg, rgba(0,216,255,0.05) 0%, rgba(255,0,102,0.05) 100%);
+            max-width: 100%;
+        }
+
+        blockquote {
+            font-size: 36px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            max-width: 1000px;
+            margin: 0 auto 30px;
+            color: #fff;
+            line-height: 1.4;
+        }
+
+        cite {
+            color: var(--accent-cyan);
+            font-size: 20px;
+            font-style: normal;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            color: var(--accent-cyan);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-top: 30px;
+            letter-spacing: 1px;
+            font-size: 18px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .split-section {
+                grid-template-columns: 1fr;
+            }
+            .stat-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .stat-label {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 48px; }
+            .section-header h2 { font-size: 36px; }
+            .nav-links { display: none; } /* Simplified for mobile */
+            .comparison-table, .comparison-table tbody, .comparison-table tr, .comparison-table td, .comparison-table th { display: block; }
+            .comparison-table tr { margin-bottom: 20px; background: var(--bg-card); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);}
+            .comparison-table td:first-child { background: rgba(0,0,0,0.5); border-radius: 8px 8px 0 0; }
+            .comparison-table thead { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">SUBCULTURE<span class="cyan">.KZ</span></a>
+        <div class="nav-links">
+            <a href="#drivers">Драйверы</a>
+            <a href="#cities">Города</a>
+            <a href="#qpop">Q-Pop</a>
+            <a href="#digital">Цифра</a>
+            <a href="#stats">Статистика</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Субкультуры <br>Современного <span class="cyan">Казахстана</span></h1>
+        <p>Алматы и Астана: центры молодежной культуры, инноваций и самовыражения. Как молодежь формирует уникальный культурный ландшафт, объединяя наследие номадов с глобализацией.</p>
+    </section>
+
+    <section id="drivers">
+        <div class="section-header">
+            <h2>Драйверы развития <span class="pink">субкультур</span></h2>
+            <p>Что движет современным поколением и как формируются новые тренды</p>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Глобализация и Интернет</h3>
+                <p>Быстрый и неограниченный доступ к мировой поп-культуре и социальным сетям (TikTok, Instagram) позволяет казахстанской молодежи формировать и адаптировать новые течения в реальном времени, стирая географические границы.</p>
+            </div>
+            <div class="card">
+                <h3>Поиск Идентичности (Номадизм 2.0)</h3>
+                <p>Современное поколение активно переосмысливает казахские традиции. Национальные орнаменты, язык и фольклор смело вплетаются в уличную моду, хип-хоп, электронную музыку и современное визуальное искусство.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="cities">
+        <div class="section-header">
+            <h2>Две Столицы — <span class="cyan">Два Вайба</span></h2>
+            <p>Как архитектура, климат и история влияют на уличную культуру</p>
+        </div>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Характеристика</th>
+                    <th>Алматы (Южная столица)</th>
+                    <th>Астана (Северная столица)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Атмосфера</td>
+                    <td>«Теплая», андеграундная, богемная, творческая</td>
+                    <td>«Холодная», строгая, деловая, футуристичная</td>
+                </tr>
+                <tr>
+                    <td>Фокус субкультур</td>
+                    <td>Инди-музыка, стрит-арт, скейтбординг, эко-движения</td>
+                    <td>Киберспорт, гик-комьюнити (аниме), авто-культура</td>
+                </tr>
+                <tr>
+                    <td>Сезонность</td>
+                    <td>Круглогодичная уличная активность, тусовки на открытом воздухе</td>
+                    <td>Смещение в масштабные закрытые пространства из-за климата</td>
+                </tr>
+                <tr>
+                    <td>Ключевые локации</td>
+                    <td>Улицы Панфилова/Тулебаева, Парк 28 Панфиловцев</td>
+                    <td>Павильоны EXPO, Триатлон-парк, Astana Hub</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="qpop" class="split-section">
+        <div>
+            <h2>Феномен <span class="pink">Q-Pop</span></h2>
+            <ul>
+                <li>Q-pop (Qazaq pop) стал мощным катализатором развития молодежной культуры, смешав западные и корейские тренды с казахским языком.</li>
+                <li>Начавшись с феноменального успеха группы Ninety One, движение породило целую индустрию моды, хореографии и преданных фан-клубов.</li>
+                <li>Центром индустрии является Алматы, где базируется подавляющее большинство звукозаписывающих лейблов и креативных студий.</li>
+                <li>Движение сыграло ключевую роль в популяризации казахского языка среди городской русскоязычной молодежи.</li>
+            </ul>
+        </div>
+        <div class="image-wrapper">
+            <img src="https://images.unsplash.com/photo-1493225457124-a1a2a5f5f9af?auto=format&fit=crop&w=800&q=80" alt="Концерт и музыкальная культура">
+        </div>
+    </section>
+
+    <section id="digital">
+        <div class="section-header">
+            <h2>Цифровые <span class="cyan">Субкультуры</span></h2>
+            <p>Технологии как новая площадка для объединения</p>
+        </div>
+        <div class="grid-3">
+            <div class="card icon-card">
+                <div class="icon"><i class="fa-solid fa-gamepad"></i></div>
+                <h3>Киберспорт</h3>
+                <p>Астана становится абсолютным хабом для геймеров. Крупные международные турниры на базе EXPO и признание киберспорта официальным видом спорта стимулируют рост индустрии.</p>
+            </div>
+            <div class="card icon-card">
+                <div class="icon"><i class="fa-solid fa-mask"></i></div>
+                <h3>Косплей и Аниме</h3>
+                <p>Гик-культура вышла из подполья. Масштабные фестивали, такие как Comic Con Astana и Almacon, ежегодно собирают тысячи фанатов комиксов и японской анимации со всей страны.</p>
+            </div>
+            <div class="card icon-card">
+                <div class="icon"><i class="fa-solid fa-microchip"></i></div>
+                <h3>IT-комьюнити</h3>
+                <p>Хакерспейсы, инди-разработчики и мейкеры формируют новую интеллектуальную субкультуру, сосредоточенную вокруг столичных технопарков, таких как Astana Hub.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="split-section">
+        <div class="image-wrapper">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Андеграунд клуб">
+        </div>
+        <div>
+            <h2>Андеграунд и <br><span class="pink">Инди-сцена</span></h2>
+            <p style="font-size: 18px; margin-bottom: 20px;">Алматы — бесспорная столица электронной и инди-музыки Центральной Азии. Секретные рейвы, независимые техно-клубы, локальные лейблы и атмосферные акустические квартирники создают уникальную экосистему.</p>
+            <p style="font-size: 18px;">Эта среда свободна от строгих коммерческих рамок. Музыка здесь часто выступает как инструмент самовыражения, рефлексии и мягкого социального протеста для молодого поколения, ищущего свои смыслы в быстро меняющемся мире.</p>
+        </div>
+    </section>
+
+    <section id="stats">
+        <div class="section-header">
+            <h2>Вовлеченность Молодежи <span class="cyan">(%)</span></h2>
+            <p>Распределение интересов активной городской молодежи по направлениям</p>
+        </div>
+        <div class="stats-container">
+            <div class="stat-row">
+                <div class="stat-label">Игры и Киберспорт</div>
+                <div class="stat-bar-bg">
+                    <div class="stat-bar-fill" style="width: 35%; background: linear-gradient(90deg, #00D8FF, #0088FF);">35%</div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-label">Музыка и Q-Pop фандомы</div>
+                <div class="stat-bar-bg">
+                    <div class="stat-bar-fill" style="width: 28%; background: linear-gradient(90deg, #FF0066, #CC0052);">28%</div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-label">Аниме и Гик-культура</div>
+                <div class="stat-bar-bg">
+                    <div class="stat-bar-fill" style="width: 20%; background: linear-gradient(90deg, #FFD700, #CCA800);">20%</div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-label">Экстрим и Стрит-культура</div>
+                <div class="stat-bar-bg">
+                    <div class="stat-bar-fill" style="width: 17%; background: linear-gradient(90deg, #00FF9D, #00CC7E);">17%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <blockquote>"Субкультуры в Казахстане — это не просто слепое копирование трендов Запада или Азии. Это переосмысление глобального через призму нашей собственной, номадической ДНК."</blockquote>
+        <cite>— Культуролог, исследователь современной среды</cite>
+    </section>
+
+    <footer>
+        <h2>Вопросы и <span class="pink">Обсуждение</span></h2>
+        <p style="color: var(--text-muted); font-size: 20px;">Будущее культуры Казахстана создается сегодня.</p>
+        <div class="contact-info">
+            almaty@subculture.kz &nbsp; | &nbsp; astana@subculture.kz
+        </div>
+    </footer>
+
+</body>
+</html>
